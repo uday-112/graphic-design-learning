@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uday's Graphic Design Journey</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#0d0f14;color:#f5f7fb}
+.container{max-width:1100px;margin:auto;padding:28px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12px 0 35px}
+.logo{font-weight:800;font-size:20px}.logo span{color:#9b7cff}
+.badge{background:#1b1e28;border:1px solid #303543;padding:8px 12px;border-radius:999px;color:#bfc5d4;font-size:13px}
+.hero{background:linear-gradient(135deg,#181a25,#12151d);border:1px solid #2a2e3a;border-radius:24px;padding:34px;margin-bottom:22px}
+.eyebrow{color:#9b7cff;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1.4px}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.02;margin:12px 0}
+.hero p{max-width:700px;color:#aeb5c4;font-size:17px;line-height:1.6}
+button{border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;background:#9b7cff;color:white}
+button.secondary{background:#232735;color:#e8ebf3;border:1px solid #34394a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}
+.stat{background:#11141c;border:1px solid #292e3b;padding:18px;border-radius:16px}.stat strong{display:block;font-size:27px}.stat span{color:#8f97a8;font-size:13px}
+.grid{display:grid;grid-template-columns:1.4fr .8fr;gap:20px}
+.card{background:#12151d;border:1px solid #292e3b;border-radius:20px;padding:24px;margin-bottom:20px}
+.card h2{margin:0 0 16px}.muted{color:#929aaa}
+.progressbar{height:10px;background:#262a35;border-radius:20px;overflow:hidden}.progress{height:100%;width:0;background:#9b7cff;transition:.3s}
+.lesson{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #252936}.lesson:last-child{border:0}
+.check{width:28px;height:28px;border-radius:8px;border:1px solid #454b5c;background:#181b24;color:white;display:grid;place-items:center;cursor:pointer;flex:none}
+.lesson.done .check{background:#9b7cff;border-color:#9b7cff}.lesson.done .name{text-decoration:line-through;color:#737b8b}
+.name{font-weight:650}.small{font-size:12px;color:#7f8798;margin-top:4px}
+.goal{padding:13px 0;border-bottom:1px solid #252936}.goal:last-child{border:0}
+textarea{width:100%;min-height:150px;background:#0d1016;color:#eef1f7;border:1px solid #303544;border-radius:12px;padding:14px;resize:vertical}
+.project{padding:14px;border:1px dashed #34394a;border-radius:14px;margin-top:10px}.project b{display:block;margin-bottom:5px}
+footer{text-align:center;color:#697184;padding-top:20px;font-size:13px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}}
+.example{margin:12px 0;padding:15px;background:#0d1016;border:1px solid #303544;border-radius:14px}.example-title{font-weight:750;margin-bottom:7px}.practice-box{margin-top:14px;padding:16px;border-radius:14px;background:#171a23;border:1px solid #34394a}.practice-box textarea{min-height:90px;margin-top:8px}.tip{padding:12px 14px;border-left:3px solid #9b7cff;background:#171a23;border-radius:8px;color:#b8bfcd;margin-top:12px}
+.ai-response{margin-top:14px;padding:16px;border:1px solid #454b5c;border-radius:14px;background:#10131b}.ai-response h3{margin:0 0 9px;font-size:15px}.ai-response p{color:#b7becd;line-height:1.55}.score{font-size:24px;font-weight:800}.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:#252938;color:#cdd2df;font-size:11px;margin:3px}.module{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #252936}.module:last-child{border:0}.module .tag{font-size:11px;color:#9b7cff}.quiz-options{display:grid;gap:9px;margin-top:10px}.quiz-options button{text-align:left;background:#1b1f2a;border:1px solid #34394a;color:#e8ebf3}.quiz-options button.correct{border-color:#8fcb9a}.quiz-options button.wrong{border-color:#d78c8c}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="logo">UDAY<span>•</span>DESIGN</div>
+  <div class="badge">Graphic Design — Beginner</div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Your learning journey</div>
+  <h1>From Zero<br>to Graphic Designer.</h1>
+  <p>You don't need a completed degree to start. Build your skills, practice every day, create real projects, and turn your work into a portfolio.</p>
+  <button onclick="document.getElementById('lessons').scrollIntoView({behavior:'smooth'})">Start Day 1</button>
+  <div class="stats">
+    <div class="stat"><strong id="percent">0%</strong><span>Overall progress</span></div>
+    <div class="stat"><strong id="completed">0 / 7</strong><span>Lessons completed</span></div>
+    <div class="stat"><strong id="level">Beginner</strong><span>Current level</span></div>
+  </div>
+</section>
+
+<div class="grid">
+<main>
+<section class="card" id="lessons">
+  <h2>📚 Week 1 — Design Fundamentals</h2>
+  <p class="muted">Complete one lesson at a time. Your progress is saved in this browser.</p>
+  <div class="progressbar"><div class="progress" id="bar"></div></div>
+  <div id="lessonList"></div>
+</section>
+
+<section class="card">
+  <h2>🖼️ First Projects</h2>
+  <p class="muted">Your portfolio will grow from small exercises into professional-looking work.</p>
+  <div class="project"><b>Project 01 — Instagram Post</b><span class="muted">Create a clean motivational post using typography and spacing.</span></div>
+  <div class="project"><b>Project 02 — Movie Poster</b><span class="muted">Practice composition, hierarchy, image treatment and atmosphere.</span></div>
+  <div class="project"><b>Project 03 — Fictional Brand</b><span class="muted">Create a logo, colors, typography and 3 social-media designs.</span></div>
+</section>
+</main>
+
+<aside>
+<section class="card">
+  <h2>🎯 Your Roadmap</h2>
+  <div class="goal">01 — Design Fundamentals</div>
+  <div class="goal">02 — Color Theory</div>
+  <div class="goal">03 — Typography</div>
+  <div class="goal">04 — Composition</div>
+  <div class="goal">05 — Canva</div>
+  <div class="goal">06 — Photoshop</div>
+  <div class="goal">07 — Illustrator</div>
+  <div class="goal">08 — Branding</div>
+  <div class="goal">09 — Portfolio</div>
+  <div class="goal">10 — Freelancing</div>
+</section>
+
+<section class="card">
+  <h2>📝 My Notes</h2>
+  <textarea id="notes" placeholder="Write what you learn, ideas, questions, or design inspiration..."></textarea>
+  <p class="small">Notes are saved automatically in this browser.</p>
+</section>
+</aside>
+</div>
+
+<section class="card"><h2>🧭 All-in-One Beginner Roadmap</h2><p class="muted">Your path from zero knowledge to portfolio and first freelance opportunities.</p><div class="module"><div><b>01 · Design Fundamentals</b><div class="small">Principles, communication, hierarchy</div></div><span class="tag">CORE</span></div><div class="module"><div><b>02 · Color</b><div class="small">Palettes, contrast, psychology</div></div><span class="tag">CORE</span></div><div class="module"><div><b>03 · Typography</b><div class="small">Fonts, pairing, hierarchy</div></div><span class="tag">CORE</span></div><div class="module"><div><b>04 · Composition & Layout</b><div class="small">Grid, alignment, balance, spacing</div></div><span class="tag">CORE</span></div><div class="module"><div><b>05 · Canva</b><div class="small">Social posts, templates, simple assets</div></div><span class="tag">TOOL</span></div><div class="module"><div><b>06 · Photoshop</b><div class="small">Layers, masks, retouching, composites</div></div><span class="tag">TOOL</span></div><div class="module"><div><b>07 · Illustrator</b><div class="small">Vectors, logos, icons</div></div><span class="tag">TOOL</span></div><div class="module"><div><b>08 · Branding</b><div class="small">Logo systems and brand guidelines</div></div><span class="tag">SPECIALTY</span></div><div class="module"><div><b>09 · Social & Advertising</b><div class="small">Posts, ads, thumbnails</div></div><span class="tag">SPECIALTY</span></div><div class="module"><div><b>10 · Portfolio</b><div class="small">Case studies and presentation</div></div><span class="tag">CAREER</span></div><div class="module"><div><b>11 · Freelancing</b><div class="small">Briefs, pricing basics, revisions</div></div><span class="tag">CAREER</span></div></section>
+<footer>Keep learning. Keep creating. Your portfolio is your proof.</footer>
+</div>
+
+<script>
+const lessons=[
+["Day 1","What is Graphic Design?","Learn what graphic design is, what designers actually do, and where design is used.","Graphic design is visual communication. A designer uses text, images, color, shapes and space to communicate an idea clearly.","Example: A restaurant poster uses a food photo, dish name, price and call-to-action so customers understand the offer quickly.","Practice: Find 5 designs around you. For each, write the message, target audience and the element you noticed first.","What is the main purpose of graphic design?"],
+["Day 2","Color Theory","Learn color harmony, contrast and psychology.","Learn hue, saturation, brightness, complementary and analogous colors. Color should support the message.","Example: A fitness brand may use energetic high-contrast colors, while a luxury brand may use restrained neutrals.","Practice: Create Energetic, Calm and Premium 5-color palettes in Canva and explain each choice.","Why is contrast important?"],
+["Day 3","Typography","Learn font categories, hierarchy, pairing and readability.","Typography is the arrangement and styling of text. Use size, weight and spacing to create hierarchy.","Example: A poster can use a bold display font for the headline and a clean sans-serif for details.","Practice: Make a poster with headline, subheadline and body copy using no more than two font families.","What should viewers notice first?"],
+["Day 4","Composition","Learn alignment, balance, grids, contrast and hierarchy.","Composition is how elements are arranged. Strong composition uses alignment, balance, proximity, repetition and hierarchy.","Example: A product ad makes the product the visual focus, then leads the eye to headline and call-to-action.","Practice: Build three versions of one ad: centered, left-aligned and asymmetrical. Compare them.","Why align elements?"],
+["Day 5","Spacing & Layout","Practice margins, whitespace and clean layouts.","Whitespace improves readability and emphasis. Consistent spacing makes a design feel intentional.","Example: A crowded event poster becomes easier to scan when margins and section gaps increase.","Practice: Make a crowded and a spacious version of your Day 4 design. Compare readability.","Does more whitespace always make a design worse?"],
+["Day 6","Recreate a Design","Train your eye by recreating professional work.","Study font sizes, spacing, alignment, image crop, colors and hierarchy. Recreation is for learning, not claiming as your own.","Example: Rebuild a poster by first matching relationships between headline, image and supporting text.","Practice: Recreate one design, then make an original variation. Write three things you learned.","What should you study while recreating?"],
+["Day 7","Your First Original Design","Create an original social-media poster.","Combine clear messaging, hierarchy, typography, color, composition and whitespace.","Example brief: 1080×1350 poster: 'Start Before You Feel Ready.' Audience: beginners learning a skill.","Practice: Create three versions in Canva, choose the strongest and explain your design decisions.","Name three checks before finishing a design."]
+];
+
+const lessonPanel=document.createElement("section");
+lessonPanel.className="card";
+lessonPanel.id="lessonPanel";
+lessonPanel.innerHTML='<h2 id="lessonTitle">📖 Lesson</h2><div id="lessonBody"></div>';
+document.getElementById("lessons").after(lessonPanel);
+
+function openLesson(i){const l=lessons[i];document.getElementById("lessonTitle").textContent="📖 "+l[0]+" — "+l[1];document.getElementById("lessonBody").innerHTML='<p><b>Learn</b></p><p class="muted">'+l[3]+'</p><div class="example"><div class="example-title">💡 Real-world example</div><div class="muted">'+l[4]+'</div></div><div class="practice-box"><p><b>🛠️ Practice session</b></p><p class="muted">'+l[5]+'</p><textarea id="practiceNote" placeholder="Write your answer, observations, or design decisions here..."></textarea><p class="small">Your answer is saved automatically for this lesson.</p><button onclick="getFeedback('+i+')">Get Design Coach Feedback</button></div><div id="feedbackArea"></div><div class="tip"><b>🎯 Quick check</b><br>'+l[6]+'</div><br><button class="secondary" onclick="toggleLessonDone('+i+')">Mark this lesson complete</button>';const saved=localStorage.getItem("practice-"+i)||"";document.getElementById("practiceNote").value=saved;document.getElementById("practiceNote").addEventListener("input",e=>localStorage.setItem("practice-"+i,e.target.value));const old=localStorage.getItem("feedback-"+i);if(old)document.getElementById("feedbackArea").innerHTML=old;document.getElementById("lessonPanel").scrollIntoView({behavior:"smooth",block:"start"});}
+function getFeedback(i){
+  const answer=document.getElementById("practiceNote").value.trim();
+  const area=document.getElementById("feedbackArea");
+  if(!answer){
+    area.innerHTML='<div class="tip">✍️ Please write your answer first, then click <b>Get Design Coach Feedback</b>.</div>';
+    return;
+  }
+  const lesson=lessons[i][1];
+  const text=answer.toLowerCase();
+  let good="Good start. You have identified an important part of the design problem.";
+  let improve="Try explaining your reasoning more specifically: what did you notice, and why do you think the designer made that choice?";
+  let idea="Look at one more real-world example and compare it with your answer.";
+  let next="Make one small design yourself using the idea you just observed.";
+  let score=Math.min(95,Math.max(60,60+Math.min(35,answer.split(/\\s+/).filter(Boolean).length)));
+
+  if(i===0 || text.includes("food") || text.includes("customer")){
+    good="Excellent observation. You noticed that the food image is being emphasized to attract the customer's attention.";
+    improve="Go one level deeper: identify HOW the dish is emphasized—size, position, color, lighting, price, typography, or contrast.";
+    idea="Next time, cover the advertisement for three seconds, uncover it, and write down the first thing your eyes go to. That is a clue to visual hierarchy.";
+    next="Find another food advertisement and compare which element gets your attention first.";
+  } else if(i===1){
+    good="Good color thinking. You are connecting color with mood and communication.";
+    improve="Also identify the dominant color, supporting color, accent color, and the amount of contrast.";
+    idea="Try a 60–30–10 palette: 60% dominant, 30% supporting, 10% accent.";
+    next="Create the same poster with two different palettes and decide which communicates better.";
+  } else if(i===2){
+    good="Good typography observation. You are starting to notice hierarchy.";
+    improve="Also check font family, weight, size, line spacing, letter spacing and readability.";
+    idea="Squint at the design or view it as a small thumbnail. The largest text should usually remain obvious.";
+    next="Create three levels: headline, subheadline and body text using only two font families.";
+  } else if(i===3){
+    good="Good composition thinking. You are noticing how elements guide attention.";
+    improve="Look for alignment lines, balance, proximity, focal point and the invisible grid behind the layout.";
+    idea="Draw a simple 4-column grid over the design and see which elements align to it.";
+    next="Create centered, left-aligned and asymmetrical versions of the same content.";
+  } else if(i===4){
+    good="Good awareness of spacing. Whitespace is an important professional design skill.";
+    improve="Compare the gaps between related elements with the gaps between separate sections. Consistent spacing creates structure.";
+    idea="Use a spacing system such as 8, 16, 24 and 32 instead of random gaps.";
+    next="Make a crowded and spacious version of the same design and compare readability.";
+  } else if(i===5){
+    good="Good use of reference material. Recreation is a powerful way to train your design eye.";
+    improve="Don't only copy appearance. Identify the grid, hierarchy, type scale, spacing and color relationships.";
+    idea="After recreating the design, hide the reference and rebuild a second version from memory.";
+    next="Write down three design decisions you discovered while recreating it.";
+  } else if(i===6){
+    good="Great—you are now combining the fundamentals into an original design decision.";
+    improve="Before finishing, check message clarity, hierarchy, contrast, spacing, consistency and thumbnail readability.";
+    idea="Create three variations before choosing your final version. Your first idea is not always your strongest.";
+    next="Keep the strongest version and write why you selected it over the other two.";
+  }
+
+  const feedback='<div class="ai-response"><h3>🤖 Design Coach Feedback</h3><div class="score">'+score+'/100</div><p><b>What you did well:</b> '+good+'</p><p><b>What to improve:</b> '+improve+'</p><p><b>💡 Extra idea:</b> '+idea+'</p><p><b>🎯 Next challenge:</b> '+next+'</p><p><b>Lesson:</b> '+lesson+'</p><span class="pill">Coach feedback</span> <span class="pill">Beginner level</span></div>';
+  area.innerHTML=feedback;
+  localStorage.setItem("feedback-"+i,feedback);
+}
+function toggleLessonDone(i){
+  const row=list.children[i];
+  toggle(i,row);
+}
+const key="uday-design-progress";
+let done=JSON.parse(localStorage.getItem(key)||"[]");
+const list=document.getElementById("lessonList");
+lessons.forEach((l,i)=>{
+  const row=document.createElement("div"); row.className="lesson "+(done.includes(i)?"done":"");
+  row.innerHTML=`<div class="check">${done.includes(i)?"✓":""}</div><div style="flex:1"><div class="name">${l[0]} — ${l[1]}</div><div class="small">${l[2]}</div></div><button class="secondary" style="padding:8px 12px;font-size:12px" onclick="openLesson(${i})">Learn</button>`;
+  row.querySelector(".check").onclick=()=>toggle(i,row);
+  list.appendChild(row);
+});
+function toggle(i,row){
+  done=done.includes(i)?done.filter(x=>x!==i):[...done,i];
+  localStorage.setItem(key,JSON.stringify(done));
+  row.classList.toggle("done",done.includes(i));
+  row.querySelector(".check").textContent=done.includes(i)?"✓":"";
+  update();
+}
+function update(){
+  const p=Math.round(done.length/lessons.length*100);
+  document.getElementById("percent").textContent=p+"%";
+  document.getElementById("completed").textContent=done.length+" / "+lessons.length;
+  document.getElementById("bar").style.width=p+"%";
+  document.getElementById("level").textContent=p===100?"Week 1 Complete":p>=50?"Learning":"Beginner";
+}
+const notes=document.getElementById("notes");
+notes.value=localStorage.getItem("uday-design-notes")||"";
+notes.addEventListener("input",()=>localStorage.setItem("uday-design-notes",notes.value));
+update();
+</script>
+</body>
+</html>
